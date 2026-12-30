@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="data:,">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VentureTutor | AI Learning Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">V</div>
+            <div>
+                <h2>VentureTutor</h2>
+                <span>AI LEARNING SPACE</span>
+            </div>
+        </div>
+
+        <div class="side-label">LEARNING</div>
+
+        <button class="nav-item active" data-section="dashboard">
+            <span>⌂</span> Dashboard
+        </button>
+        <button class="nav-item" data-section="learn">
+            <span>▤</span> Learn
+        </button>
+        <button onclick="showPage('chat')">AI Chat</button>
+        <button class="nav-item" data-section="practice">
+            <span>⌨</span> Practice
+        </button>
+        <button class="nav-item" data-section="quiz">
+            <span>◈</span> Quiz
+        </button>
+
+        <div class="side-label">YOUR ACCOUNT</div>
+
+        <button class="nav-item" data-section="progress">
+            <span>▥</span> My Progress
+        </button>
+
+        <div class="sidebar-bottom">
+            <div class="profile-avatar">S</div>
+            <div>
+                <strong id="sidebarName">Student</strong>
+                <span>Python Learner</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb">Learning Space / Python</span>
+                <h2 id="pageTitle">Dashboard</h2>
+            </div>
+            <div class="connection">
+                <span class="status-dot"></span>
+                <span id="apiStatus">Checking server...</span>
+            </div>
+        </header>
+
+        <section id="dashboard" class="page active">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="eyebrow">YOUR PERSONAL AI TUTOR</span>
+                    <h1>Learn smarter.<br><span>Grow faster.</span></h1>
+                    <p>Your journey to mastering Python starts here.</p>
+                    <button class="primary-btn" onclick="showPage('learn')">
+                        Start Learning →
+                    </button>
+                </div>
+                <div class="hero-symbol">Py</div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Your Learning Overview</h2>
+                    <p>Keep building your programming skills.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-icon purple">▤</span>
+                    <p>Topics Available</p>
+                    <h2>10</h2>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon blue">✓</span>
+                    <p>Questions Correct</p>
+                    <h2 id="correctCount">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon green">◷</span>
+                    <p>Questions Attempted</p>
+                    <h2 id="attemptCount">0</h2>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Choose Your Learning Mode</h2>
+                    <p>Choose how you want to learn today.</p>
+                </div>
+            </div>
+
+            <div class="mode-grid">
+                <div class="mode-card" onclick="showPage('learn')">
+                    <div class="mode-icon purple">📚</div>
+                    <h3>Learn</h3>
+                    <p>Understand Python concepts with simple explanations and examples.</p>
+                    <span>Explore lessons →</span>
+                </div>
+
+                <div class="mode-card" onclick="showPage('practice')">
+                    <div class="mode-icon blue">💻</div>
+                    <h3>Practice</h3>
+                    <p>Improve your programming skills with interactive exercises.</p>
+                    <span>Start practicing →</span>
+                </div>
+
+                <div class="mode-card" onclick="showPage('quiz')">
+                    <div class="mode-icon green">🧠</div>
+                    <h3>Quiz</h3>
+                    <p>Test your understanding and evaluate your performance.</p>
+                    <span>Take a quiz →</span>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Python Learning Path</h2>
+                    <p>10 topics to build your foundation.</p>
+                </div>
+            </div>
+
+            <div class="topic-list" id="dashboardTopics"></div>
+
+        </section>
+
+        <div class="content-card">
+    <h2>Personalized Learning Recommendations</h2>
+
+    <p>
+        VentureTutor analyses your performance and suggests
+        what you should study next.
+    </p>
+
+    <div id="recommendationOutput" class="output-box">
+        Your personalized recommendations will appear here.
+    </div>
+
+    <button class="primary-btn" onclick="loadRecommendations()">
+        Refresh Recommendations
+    </button>
+</div>
+
+<!-- Topic Performance Chart -->
+<div class="content-card">
+    <h2>Topic-wise Performance</h2>
+    <p>Compare your average scores across Python topics.</p>
+
+    <div style="position: relative; height: 300px;">
+        <canvas id="topicPerformanceChart"></canvas>
+    </div>
+</div>
+
+<!-- Correct vs Incorrect Chart -->
+<div class="content-card">
+    <h2>Practice Accuracy</h2>
+    <p>See your correct and incorrect attempts.</p>
+
+    <div style="position: relative; height: 300px;">
+        <canvas id="accuracyChart"></canvas>
+    </div>
+</div>
+   <!-- Learning Progress Over Time -->
+<div class="content-card">
+    <h2>Learning Progress Over Time</h2>
+    <p>Track how your practice scores change over time.</p>
+
+    <div style="position: relative; height: 300px;">
+        <canvas id="learningProgressChart"></canvas>
+    </div>
+</div>
+        <section id="learn" class="page">
+            <div class="content-card">
+                <span class="eyebrow">LEARNING MODE</span>
+                <h2>Explore Python Concepts</h2>
+                <p>Select a topic and difficulty level to begin.</p>
+
+                <label for="learnTopic">Choose topic</label>
+                <select id="learnTopic" class="field"></select>
+
+                <label for="learnLevel">Difficulty level</label>
+                <select id="learnLevel" class="field">
+                    <option>Beginner</option>
+                    <option>Intermediate</option>
+                    <option>Advanced</option>
+                </select>
+
+                <button class="primary-btn" onclick="startLearning()">
+                    Start Lesson →
+                </button>
+
+                <div id="lessonOutput" class="output-box">
+                    Your lesson will appear here.
+                </div>
+                <hr>
+
+<h2>Ask VentureTutor AI</h2>
+
+<p>Ask any Python question and get a personalized explanation.</p>
+
+<label for="aiQuestion">Your question</label>
+
+<textarea
+    id="aiQuestion"
+    class="field"
+    rows="4"
+    placeholder="Example: Explain for loops in Python with examples..."
+></textarea>
+
+<button class="primary-btn" onclick="askGemini()">
+    Ask Gemini AI →
+</button>
+
+<div id="aiTutorOutput" class="output-box">
+    Your AI answer will appear here.
+</div>
+            </div>
+        </section>
+
+        <section id="practice" class="page">
+            <div class="content-card">
+                <span class="eyebrow">PRACTICE MODE</span>
+                <h2>Sharpen Your Skills</h2>
+                <p>Choose a topic and try solving a question.</p>
+
+                <label for="practiceTopic">Choose topic</label>
+                <select id="practiceTopic" class="field"></select>
+<select id="practiceTopic" class="field"></select>
+                <button class="primary-btn" onclick="startPractice()">
+                    Generate Question →
+                </button>
+<label for="practiceLevel">Difficulty Level</label>
+
+<select id="practiceLevel" class="field">
+    <option value="Beginner">Beginner</option>
+    <option value="Intermediate">Intermediate</option>
+    <option value="Advanced">Advanced</option>
+</select>
+                <div id="practiceOutput" class="output-box">
+                    Your practice question will appear here.
+                </div>
+<div class="hint-controls">
+    <button class="secondary-btn" onclick="showPracticeHint()">
+        Get a Hint 💡
+    </button>
+
+    <span id="hintCounter">Hints used: 0/3</span>
+</div>
+
+<div id="practiceHint" class="output-box">
+    Your hints will appear here.
+</div>
+                <label for="practiceAnswer">Your answer</label>
+                <textarea id="practiceAnswer" class="field" rows="4"
+                    placeholder="Write your answer here..."></textarea>
+
+                <button class="secondary-btn" onclick="checkPractice()">
+                    Check Answer
+                </button>
+
+                <div id="practiceFeedback" class="output-box"></div>
+            </div>
+        </section>
+
+        <section id="quiz" class="page">
+            <div class="content-card">
+                <span class="eyebrow">QUIZ MODE</span>
+                <h2>Test Your Knowledge</h2>
+                <p>Choose your preferred difficulty.</p>
+
+                <label for="quizLevel">Difficulty</label>
+                <select id="quizLevel" class="field">
+                    <option>Beginner</option>
+                    <option>Intermediate</option>
+                    <option>Advanced</option>
+                </select>
+
+                <button class="primary-btn" onclick="startQuiz()">
+                    Start Quiz →
+                </button>
+
+                <div id="quizOutput" class="output-box">
+                    Your quiz will appear here.
+                </div>
+            </div>
+        </section>
+
+        <section id="progress" class="page">
+            <div class="content-card">
+                <span class="eyebrow">YOUR PERFORMANCE</span>
+                <h2>Learning Progress</h2>
+                <p>Monitor your practice performance.</p>
+
+                <div class="progress-stat">
+                    <span>Questions attempted</span>
+                    <strong id="progressAttempts">0</strong>
+                </div>
+                <div class="progress-stat">
+                    <span>Correct answers</span>
+                    <strong id="progressCorrect">0</strong>
+                </div>
+                <div class="progress-stat">
+                    <span>Accuracy</span>
+                    <strong id="accuracy">0%</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div id="progressBar"></div>
+                </div>
+
+                <button class="secondary-btn" onclick="resetProgress()">
+                    Reset Progress
+                </button>
+            </div>
+        </section>
+
+
+<div class="content-card">
+    <h2>Learning Analytics</h2>
+    <p>Your learning performance based on saved practice attempts.</p>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Total Attempts</h3>
+            <p id="analyticsAttempts">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Overall Accuracy</h3>
+            <p id="analyticsAccuracy">0%</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Strongest Topic</h3>
+            <p id="strongestTopic">Not available</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Needs Improvement</h3>
+            <p id="weakestTopic">Not available</p>
+        </div>
+    </div>
+
+    <h3>Topic-wise Performance</h3>
+    <div id="topicAnalytics" class="output-box">
+        Your topic performance will appear here.
+    </div>
+
+    <button class="primary-btn" onclick="loadAnalytics()">
+        Refresh Analytics
+    </button>
+</div>
+
+
+<section id="chat" class="page">
+    <div class="page-header">
+        <h1>Interactive AI Chat</h1>
+        <p>Learn Python through conversations with VentureTutor AI.</p>
+    </div>
+
+    <div class="content-card">
+        <div id="chatMessages" class="output-box">
+            <p><strong>VentureTutor AI:</strong> Hello! Ask me anything about Python.</p>
+        </div>
+
+        <label for="chatLevel">Learning Level</label>
+        <select id="chatLevel" class="field">
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+        </select>
+
+        <label for="chatInput">Your message</label>
+        <textarea
+            id="chatInput"
+            class="field"
+            rows="3"
+            placeholder="Ask a Python question..."
+        ></textarea>
+
+        <button class="primary-btn" onclick="sendChatMessage()">
+            Send Message
+        </button>
+
+        <button class="secondary-btn" onclick="clearChat()">
+            Clear Chat
+        </button>
+    </div>
+</section>
+
+        <footer>
+            VentureTutor © 2026 · Built for smarter learning.
+        </footer>
+
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
